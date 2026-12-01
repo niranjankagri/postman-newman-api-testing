@@ -16,6 +16,10 @@ Every run starts its own copy of the API on a free port, so nothing outside the 
 | Reports | HTML, JUnit and k6 JSON, plus a results table in every CI run summary |
 | Found | A `GET //` request crashed the whole API, and a huge quantity made the order total `null`. Both are fixed |
 
+![Newman report from CI on 28 Nov 2026: 2 collection runs, 34 requests, 72 assertions, 0 failed, 14 of 14 documented responses seen](docs/images/newman-report.png)
+
+The HTML report of a scheduled CI run (28 Nov 2026), from the `newman-test-reports` artifact.
+
 ## What is tested
 
 | Layer | Where | Tests |
