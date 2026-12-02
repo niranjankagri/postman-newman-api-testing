@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
-import Ajv from "ajv";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { createOpenApiContract } from "../scripts/openapi-contract.js";
+import { createOpenApiContract, createSchemaValidator } from "../scripts/openapi-contract.js";
 
 const spec = JSON.parse(
   await readFile(new URL("../openapi.json", import.meta.url), "utf8"),
@@ -89,7 +88,7 @@ test("TC-305 rejects undocumented routes and response codes", () => {
 });
 
 test("TC-306 exposes the valid order request schema from the OpenAPI document", () => {
-  const validate = new Ajv({ allErrors: true }).compile(contract.getSchema("CreateOrderRequest"));
+  const validate = createSchemaValidator().compile(contract.getSchema("CreateOrderRequest"));
   const validOrder = {
     customer: { name: "Taylor Tester", email: "taylor@example.test" },
     items: [{ productId: "p-100", quantity: 2 }],
