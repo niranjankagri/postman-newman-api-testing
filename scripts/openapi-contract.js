@@ -1,4 +1,5 @@
 import Ajv from "ajv";
+import addFormats from "ajv-formats";
 
 const HTTP_METHODS = new Set(["get", "post", "put", "patch", "delete", "options", "head", "trace"]);
 
@@ -45,12 +46,22 @@ function resolveSchema(schema, components, resolving = []) {
   );
 }
 
+/**
+ * One JSON Schema validator setup for the contract and its tests.
+ * Ajv 8 no longer ships string formats such as "email", so ajv-formats adds them.
+ */
+export function createSchemaValidator() {
+  const ajv = new Ajv({ allErrors: true });
+  addFormats(ajv);
+  return ajv;
+}
+
 export function createOpenApiContract(spec) {
   if (!spec || !spec.openapi?.startsWith("3.")) {
     throw new Error("The API contract must be an OpenAPI 3 document.");
   }
 
-  const ajv = new Ajv({ allErrors: true });
+  const ajv = createSchemaValidator();
   const components = spec.components?.schemas ?? {};
   const operations = [];
 
