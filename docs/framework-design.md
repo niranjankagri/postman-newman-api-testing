@@ -118,5 +118,6 @@ failed the CI step with 2 errors.
 - A schema proves the shape of this API's answers, not that a consumer still works. My
   [Pact project](https://github.com/niranjankagri/pact-contract-testing) covers consumer contracts.
 - `TC-200`'s one-second limit remains a per-request sanity check.
-- `npm audit` still lists 11 packages inside Newman 6.2.3, the newest release. Overrides cleared the critical one and 7
-  others without breaking anything; the rest need major versions that only Newman can adopt. They're development-only.
+- `npm audit` still lists 6 packages (checked 29 Dec 2026), all because of `faker` and `csv-parse` inside Newman 6.2.3, the
+  newest release. Overrides cleared the others, including a critical one, without breaking anything; these two need major
+  versions that only Newman can adopt. They're development-only.
