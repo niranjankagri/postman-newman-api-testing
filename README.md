@@ -110,8 +110,9 @@ The API request and response schemas are defined in [`openapi.json`](openapi.jso
 ## What this does not prove
 
 The API is built for this project, so its bugs and limits are this demo's. The collection runs on localhost with one user
-at a time, which says nothing about load or real network behaviour. `npm audit` still lists 11 packages inside Newman 6.2.3,
-the newest release: they're development-only and run a collection I wrote, and the fixes need Newman itself to update.
+at a time, which says nothing about load or real network behaviour. `npm audit` still lists 6 packages (checked 29 Dec 2026),
+all because of `faker` and `csv-parse` inside Newman 6.2.3, the newest release. They're development-only and run a collection I
+wrote. The fixed versions dropped functions that Newman's packages call, so Newman itself has to update.
 
 ## License
 
